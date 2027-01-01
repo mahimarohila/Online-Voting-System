@@ -24,10 +24,16 @@ def detect_faces(image_bytes: bytes):
     # Detect faces
     faces = face_cascade.detectMultiScale(
         gray_image,
-        scaleFactor=1.1,
-        minNeighbors=5,
-        minSize=(30, 30)
+        scaleFactor=1.2,
+        minNeighbors=8,
+        minSize=(80, 80)
     )
+
+    if len(faces) == 0:
+        raise ValueError('No faces detected. Please upload a clear face image.')
+    if len(faces) > 1:
+        raise ValueError('Multiple faces detected. Please upload an image containting only one person.')
+    
 
     return {
         "faces_detected": len(faces),
